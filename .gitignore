@@ -11,3 +11,5 @@ coverage/
 .env.local
 .env.*.local
 supabase/.temp/
+next-env.d.ts
+*.tsbuildinfo

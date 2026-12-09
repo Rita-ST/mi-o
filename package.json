@@ -1,0 +1,21 @@
+{
+  "name": "milo",
+  "private": true,
+  "packageManager": "pnpm@10.28.0",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "dev": "turbo dev",
+    "dev:customer": "pnpm --filter @milo/customer dev",
+    "dev:restaurant": "pnpm --filter @milo/restaurant dev",
+    "dev:rider": "pnpm --filter @milo/rider dev",
+    "dev:admin": "pnpm --filter @milo/admin dev",
+    "build": "turbo build",
+    "lint": "turbo lint",
+    "typecheck": "turbo typecheck",
+    "test": "turbo test"
+  },
+  "devDependencies": {
+    "turbo": "2.11.14",
+    "typescript": "5.9.3"
+  }
+}
