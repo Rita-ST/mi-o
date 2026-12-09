@@ -26,6 +26,38 @@ Read these in order:
 6. [Security](docs/06-security.md): roles, Row Level Security, server checks
 7. [Roadmap](docs/07-roadmap.md): milestones, starting with the first one
 
+## Getting started
+
+You need **Node 22** (see `.nvmrc`) and **pnpm** (`npm install -g pnpm`).
+
+```bash
+git clone https://github.com/Rita-ST/mi-o.git
+cd mi-o
+pnpm install          # installs everything for all apps and packages
+pnpm dev:customer     # http://localhost:3000
+```
+
+| Command | What it does |
+|---|---|
+| `pnpm dev` | Runs all four apps (customer :3000, restaurant :3001, rider :3002, admin :3003) |
+| `pnpm dev:customer` (or `:restaurant`, `:rider`, `:admin`) | Runs one app |
+| `pnpm test` | Unit tests (order state machine, money formatting) |
+| `pnpm lint` / `pnpm typecheck` | Code checks, same as CI |
+| `pnpm build` | Production build of everything |
+
+## Repo layout
+
+```
+apps/customer      customer website (Next.js)
+apps/restaurant    restaurant portal
+apps/rider         delivery partner app
+apps/admin         admin dashboard
+packages/config    brand.ts (name, tagline, launch area), shared tsconfig
+packages/ui        theme.css (Dark + Glow), Logo, ThemeToggle, shared components
+packages/core      money (SZL cents), order state machine + tests
+docs/              system design
+```
+
 ## Tech stack
 
 Next.js · React · TypeScript · Tailwind CSS · shadcn/ui · Supabase (Postgres, Auth, Storage, Realtime) · Vercel · GitHub

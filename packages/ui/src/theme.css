@@ -1,0 +1,71 @@
+/*
+ * Miło themes. Components only ever use these variables,
+ * so switching theme = changing data-theme on <html>.
+ * Values match docs/05-design-system.md.
+ */
+:root,
+[data-theme="dark"] {
+  --bg: #141414;
+  --hero: #1e1e1e;
+  --card: #222222;
+  --chip: #2e2e2e;
+  --line: #333333;
+  --foot: #0e0e0e;
+  --main: #ff8a00;
+  --acc: #ffe14d;
+  --pop: #ffffff;
+  --on: #141414;
+  --text: #ffffff;
+  --muted: #b5b0a8;
+  --glow: none;
+  --glow-big: none;
+  --text-glow: none;
+  --card-glow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="glow"] {
+  --bg: #1c0846;
+  --hero: #2e0f6e;
+  --card: #2a0c66;
+  --chip: #3d1890;
+  --line: #5a2bc4;
+  --foot: #12042f;
+  --main: #ff3ea5;
+  --acc: #ffe600;
+  --pop: #22e4ff;
+  --on: #1c0846;
+  --text: #ffffff;
+  --muted: #d2c4ff;
+  --glow: 0 0 18px rgba(255, 62, 165, 0.7);
+  --glow-big: 0 0 80px 16px rgba(255, 62, 165, 0.55);
+  --text-glow: 0 0 24px rgba(255, 62, 165, 0.9);
+  --card-glow: 0 0 0 1px rgba(34, 228, 255, 0.25), 0 0 28px rgba(34, 228, 255, 0.18);
+}
+
+/* Tailwind v4: makes classes like bg-main, text-muted, bg-card, shadow-glow work. */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-hero: var(--hero);
+  --color-card: var(--card);
+  --color-chip: var(--chip);
+  --color-line: var(--line);
+  --color-foot: var(--foot);
+  --color-main: var(--main);
+  --color-acc: var(--acc);
+  --color-pop: var(--pop);
+  --color-on: var(--on);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --shadow-glow: var(--glow);
+  --shadow-glow-big: var(--glow-big);
+  --shadow-card: var(--card-glow);
+  --font-heading: "Plus Jakarta Sans Variable", system-ui, sans-serif;
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  transition: background-color 0.25s ease-out, color 0.25s ease-out;
+}
